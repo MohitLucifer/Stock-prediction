@@ -30,16 +30,39 @@ services:
       # Set to your deployed frontend origin after the static site is created.
       - key: CORS_ORIGINS
         sync: false
+      # Password-reset OTP lifetime / limits.
+      - key: OTP_LENGTH
+        value: "6"
+      - key: OTP_EXPIRE_MINUTES
+        value: "10"
+      - key: OTP_MAX_ATTEMPTS
+        value: "5"
+      # Email (SMTP) for OTP delivery. Secrets/personal values are sync:false so
+      # you enter them in the Render dashboard (never committed to git).
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USE_TLS
+        value: "true"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
 
   # --- Frontend (static React build) ---
+  # Note: no rootDir here. staticPublishPath is resolved from the repo root, so
+  # we build inside frontend/ and publish frontend/dist explicitly.
   - type: web
     name: indiswing-web
     runtime: static
-    rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: frontend/dist
     envVars:
-      # Point the SPA at the backend API origin.
+      # Point the SPA at the backend API origin (must be set BEFORE first build
+      # since Vite inlines it at build time). e.g. https://indiswing-api.onrender.com
       - key: VITE_API_BASE
         sync: false
     routes:
