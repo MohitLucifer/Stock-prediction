@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-base-900 text-slate-200 antialiased;
+    background-image: radial-gradient(
+        circle at 12% -10%,
+        rgba(16, 185, 129, 0.14),
+        transparent 42%
+      ),
+      radial-gradient(circle at 88% 0%, rgba(59, 130, 246, 0.12), transparent 48%),
+      radial-gradient(circle at 50% 120%, rgba(16, 185, 129, 0.08), transparent 55%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/5 bg-base-800/60 backdrop-blur-md shadow-lg shadow-black/30;
+  }
+
+  /* Frosted glassmorphism surface used by the auth card and elevated panels. */
+  .glass {
+    @apply rounded-3xl border border-white/10 backdrop-blur-2xl;
+    background:
+      linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.02) 45%,
+        rgba(16, 185, 129, 0.05)
+      );
+    box-shadow:
+      0 8px 40px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 0 60px rgba(16, 185, 129, 0.04);
+  }
+
+  .glass-input {
+    @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white
+      placeholder-slate-400 backdrop-blur-sm transition
+      focus:border-accent-glow/60 focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-accent/30;
+  }
+}

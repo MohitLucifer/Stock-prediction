@@ -1,0 +1,185 @@
+"""A curated universe of liquid NSE stocks used to power the search box.
+
+Each entry is (yahoo_symbol, company_name). yfinance uses the ".NS" suffix for
+NSE-listed equities. This is intentionally a broad-but-finite list of large/mid
+caps; it can be replaced by a live instruments feed later without API changes.
+"""
+from __future__ import annotations
+
+from typing import List, Tuple
+
+NSE_UNIVERSE: List[Tuple[str, str]] = [
+    ("RELIANCE.NS", "Reliance Industries"),
+    ("TCS.NS", "Tata Consultancy Services"),
+    ("INFY.NS", "Infosys"),
+    ("HDFCBANK.NS", "HDFC Bank"),
+    ("ICICIBANK.NS", "ICICI Bank"),
+    ("BHARTIARTL.NS", "Bharti Airtel"),
+    ("SBIN.NS", "State Bank of India"),
+    ("HINDUNILVR.NS", "Hindustan Unilever"),
+    ("ITC.NS", "ITC"),
+    ("LT.NS", "Larsen & Toubro"),
+    ("KOTAKBANK.NS", "Kotak Mahindra Bank"),
+    ("AXISBANK.NS", "Axis Bank"),
+    ("BAJFINANCE.NS", "Bajaj Finance"),
+    ("BAJAJFINSV.NS", "Bajaj Finserv"),
+    ("ASIANPAINT.NS", "Asian Paints"),
+    ("MARUTI.NS", "Maruti Suzuki"),
+    ("HCLTECH.NS", "HCL Technologies"),
+    ("WIPRO.NS", "Wipro"),
+    ("SUNPHARMA.NS", "Sun Pharmaceutical"),
+    ("TITAN.NS", "Titan Company"),
+    ("ULTRACEMCO.NS", "UltraTech Cement"),
+    ("NESTLEIND.NS", "Nestle India"),
+    ("ONGC.NS", "Oil & Natural Gas Corp"),
+    ("NTPC.NS", "NTPC"),
+    ("POWERGRID.NS", "Power Grid Corp"),
+    ("TATAMOTORS.NS", "Tata Motors"),
+    ("TATASTEEL.NS", "Tata Steel"),
+    ("JSWSTEEL.NS", "JSW Steel"),
+    ("COALINDIA.NS", "Coal India"),
+    ("HINDALCO.NS", "Hindalco Industries"),
+    ("ADANIENT.NS", "Adani Enterprises"),
+    ("ADANIPORTS.NS", "Adani Ports & SEZ"),
+    ("ADANIGREEN.NS", "Adani Green Energy"),
+    ("ADANIPOWER.NS", "Adani Power"),
+    ("GRASIM.NS", "Grasim Industries"),
+    ("TECHM.NS", "Tech Mahindra"),
+    ("INDUSINDBK.NS", "IndusInd Bank"),
+    ("DRREDDY.NS", "Dr. Reddy's Laboratories"),
+    ("CIPLA.NS", "Cipla"),
+    ("DIVISLAB.NS", "Divi's Laboratories"),
+    ("APOLLOHOSP.NS", "Apollo Hospitals"),
+    ("BRITANNIA.NS", "Britannia Industries"),
+    ("EICHERMOT.NS", "Eicher Motors"),
+    ("HEROMOTOCO.NS", "Hero MotoCorp"),
+    ("BAJAJ-AUTO.NS", "Bajaj Auto"),
+    ("M&M.NS", "Mahindra & Mahindra"),
+    ("TVSMOTOR.NS", "TVS Motor Company"),
+    ("DABUR.NS", "Dabur India"),
+    ("GODREJCP.NS", "Godrej Consumer Products"),
+    ("MARICO.NS", "Marico"),
+    ("PIDILITIND.NS", "Pidilite Industries"),
+    ("BERGEPAINT.NS", "Berger Paints"),
+    ("DLF.NS", "DLF"),
+    ("GAIL.NS", "GAIL India"),
+    ("IOC.NS", "Indian Oil Corp"),
+    ("BPCL.NS", "Bharat Petroleum"),
+    ("HDFCLIFE.NS", "HDFC Life Insurance"),
+    ("SBILIFE.NS", "SBI Life Insurance"),
+    ("ICICIPRULI.NS", "ICICI Prudential Life"),
+    ("ICICIGI.NS", "ICICI Lombard"),
+    ("PNB.NS", "Punjab National Bank"),
+    ("BANKBARODA.NS", "Bank of Baroda"),
+    ("CANBK.NS", "Canara Bank"),
+    ("IDFCFIRSTB.NS", "IDFC First Bank"),
+    ("FEDERALBNK.NS", "Federal Bank"),
+    ("AUBANK.NS", "AU Small Finance Bank"),
+    ("CHOLAFIN.NS", "Cholamandalam Investment"),
+    ("SHRIRAMFIN.NS", "Shriram Finance"),
+    ("MUTHOOTFIN.NS", "Muthoot Finance"),
+    ("LICI.NS", "Life Insurance Corp"),
+    ("DMART.NS", "Avenue Supermarts"),
+    ("TRENT.NS", "Trent"),
+    ("VBL.NS", "Varun Beverages"),
+    ("TATACONSUM.NS", "Tata Consumer Products"),
+    ("COLPAL.NS", "Colgate-Palmolive India"),
+    ("HAVELLS.NS", "Havells India"),
+    ("SIEMENS.NS", "Siemens"),
+    ("ABB.NS", "ABB India"),
+    ("BEL.NS", "Bharat Electronics"),
+    ("HAL.NS", "Hindustan Aeronautics"),
+    ("BHEL.NS", "Bharat Heavy Electricals"),
+    ("IRCTC.NS", "Indian Railway Catering"),
+    ("IRFC.NS", "Indian Railway Finance"),
+    ("ZOMATO.NS", "Eternal (Zomato)"),
+    ("PAYTM.NS", "One97 (Paytm)"),
+    ("NYKAA.NS", "FSN E-Commerce (Nykaa)"),
+    ("POLICYBZR.NS", "PB Fintech (Policybazaar)"),
+    ("DELHIVERY.NS", "Delhivery"),
+    ("LTIM.NS", "LTIMindtree"),
+    ("PERSISTENT.NS", "Persistent Systems"),
+    ("COFORGE.NS", "Coforge"),
+    ("MPHASIS.NS", "Mphasis"),
+    ("OFSS.NS", "Oracle Financial Services"),
+    ("PEL.NS", "Piramal Enterprises"),
+    ("AMBUJACEM.NS", "Ambuja Cements"),
+    ("ACC.NS", "ACC"),
+    ("SHREECEM.NS", "Shree Cement"),
+    ("VEDL.NS", "Vedanta"),
+    ("JINDALSTEL.NS", "Jindal Steel & Power"),
+    ("SAIL.NS", "Steel Authority of India"),
+    ("NMDC.NS", "NMDC"),
+    ("PFC.NS", "Power Finance Corp"),
+    ("RECLTD.NS", "REC"),
+    ("TATAPOWER.NS", "Tata Power"),
+    ("LODHA.NS", "Macrotech Developers (Lodha)"),
+    ("GODREJPROP.NS", "Godrej Properties"),
+    ("OBEROIRLTY.NS", "Oberoi Realty"),
+    ("INDIGO.NS", "InterGlobe Aviation (IndiGo)"),
+    ("NAUKRI.NS", "Info Edge (Naukri)"),
+    ("PIIND.NS", "PI Industries"),
+    ("UPL.NS", "UPL"),
+    ("SRF.NS", "SRF"),
+    ("AARTIIND.NS", "Aarti Industries"),
+    ("DEEPAKNTR.NS", "Deepak Nitrite"),
+    ("LUPIN.NS", "Lupin"),
+    ("AUROPHARMA.NS", "Aurobindo Pharma"),
+    ("BIOCON.NS", "Biocon"),
+    ("ZYDUSLIFE.NS", "Zydus Lifesciences"),
+    ("TORNTPHARM.NS", "Torrent Pharmaceuticals"),
+    ("ALKEM.NS", "Alkem Laboratories"),
+    ("MAXHEALTH.NS", "Max Healthcare"),
+    ("MOTHERSON.NS", "Samvardhana Motherson"),
+    ("BOSCHLTD.NS", "Bosch"),
+    ("BALKRISIND.NS", "Balkrishna Industries"),
+    ("ASHOKLEY.NS", "Ashok Leyland"),
+    ("MRF.NS", "MRF"),
+    ("PAGEIND.NS", "Page Industries"),
+    ("JUBLFOOD.NS", "Jubilant FoodWorks"),
+    ("INDHOTEL.NS", "Indian Hotels Company"),
+    ("CONCOR.NS", "Container Corp of India"),
+    ("BANDHANBNK.NS", "Bandhan Bank"),
+    ("YESBANK.NS", "Yes Bank"),
+    ("IDEA.NS", "Vodafone Idea"),
+    ("SUZLON.NS", "Suzlon Energy"),
+    ("BSE.NS", "BSE"),
+    ("CDSL.NS", "Central Depository Services"),
+    ("ANGELONE.NS", "Angel One"),
+    ("HUDCO.NS", "Housing & Urban Development"),
+    ("MAZDOCK.NS", "Mazagon Dock Shipbuilders"),
+    ("COCHINSHIP.NS", "Cochin Shipyard"),
+    ("RVNL.NS", "Rail Vikas Nigam"),
+    ("OIL.NS", "Oil India"),
+    ("PETRONET.NS", "Petronet LNG"),
+    ("TATAELXSI.NS", "Tata Elxsi"),
+    ("KPITTECH.NS", "KPIT Technologies"),
+    ("POLYCAB.NS", "Polycab India"),
+    ("CUMMINSIND.NS", "Cummins India"),
+    ("ESCORTS.NS", "Escorts Kubota"),
+    ("DIXON.NS", "Dixon Technologies"),
+]
+
+
+def search(query: str, limit: int = 10) -> List[dict]:
+    """Case-insensitive search over symbol and company name."""
+    q = (query or "").strip().lower()
+    if not q:
+        return []
+
+    results = []
+    for symbol, name in NSE_UNIVERSE:
+        sym_plain = symbol.replace(".NS", "").lower()
+        if q in sym_plain or q in name.lower():
+            # Rank exact/prefix symbol matches higher.
+            score = 0
+            if sym_plain == q:
+                score = 3
+            elif sym_plain.startswith(q) or name.lower().startswith(q):
+                score = 2
+            else:
+                score = 1
+            results.append((score, {"ticker": symbol, "name": name}))
+
+    results.sort(key=lambda x: (-x[0], x[1]["ticker"]))
+    return [r[1] for r in results[:limit]]
