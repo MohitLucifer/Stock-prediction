@@ -4,8 +4,8 @@ import { formatINR, tickerName } from "../utils/format.js";
 function StrategyBadge({ code, name }) {
   const styles =
     code === "A"
-      ? "bg-indigo-500/15 text-indigo-300 ring-indigo-500/30"
-      : "bg-fuchsia-500/15 text-fuchsia-300 ring-fuchsia-500/30";
+      ? "bg-accent/15 text-accent-glow ring-accent/30"
+      : "bg-accent2/15 text-accent2-glow ring-accent2/30";
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ${styles}`}

@@ -85,8 +85,8 @@ export default function AuthScreen() {
       <TradingBackground interactive />
       <div className="w-full max-w-md">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="grid h-12 w-12 place-items-center rounded-2xl bg-accent/20 ring-1 ring-accent/40 shadow-lg shadow-accent/20">
-            <TrendingUp className="h-7 w-7 text-accent-glow" />
+          <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-accent to-accent2 shadow-lg shadow-accent/30 ring-1 ring-white/10">
+            <TrendingUp className="h-7 w-7 text-white" />
           </div>
           <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-white drop-shadow">
             IndiSwing <span className="bg-gradient-to-r from-accent-glow to-accent2-glow bg-clip-text text-transparent">AI</span>

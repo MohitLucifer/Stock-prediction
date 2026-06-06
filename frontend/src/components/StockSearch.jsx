@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Loader2, Search, X } from "lucide-react";
 import { searchStocks } from "../api.js";
 import { tickerName } from "../utils/format.js";
@@ -9,11 +10,37 @@ export default function StockSearch({ onSelect, selected }) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [active, setActive] = useState(-1);
+  const [menuPos, setMenuPos] = useState(null);
   const boxRef = useRef(null);
+  const menuRef = useRef(null);
+
+  // Position the portal menu directly under the search box.
+  const updateMenuPos = useCallback(() => {
+    if (!boxRef.current) return;
+    const r = boxRef.current.getBoundingClientRect();
+    setMenuPos({ top: r.bottom + 8, left: r.left, width: r.width });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (open) updateMenuPos();
+  }, [open, results, updateMenuPos]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onMove = () => updateMenuPos();
+    window.addEventListener("resize", onMove);
+    window.addEventListener("scroll", onMove, true);
+    return () => {
+      window.removeEventListener("resize", onMove);
+      window.removeEventListener("scroll", onMove, true);
+    };
+  }, [open, updateMenuPos]);
 
   useEffect(() => {
     const handleClick = (e) => {
-      if (boxRef.current && !boxRef.current.contains(e.target)) setOpen(false);
+      const inBox = boxRef.current && boxRef.current.contains(e.target);
+      const inMenu = menuRef.current && menuRef.current.contains(e.target);
+      if (!inBox && !inMenu) setOpen(false);
     };
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
@@ -83,7 +110,7 @@ export default function StockSearch({ onSelect, selected }) {
   };
 
   return (
-    <div ref={boxRef} className="relative w-full max-w-md">
+    <div ref={boxRef} className="relative z-50 w-full max-w-md">
       <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-base-800/80 px-3 py-2.5 focus-within:border-accent/60">
         <Search className="h-4 w-4 shrink-0 text-slate-400" />
         <input
@@ -105,38 +132,52 @@ export default function StockSearch({ onSelect, selected }) {
         ) : null}
       </div>
 
-      {open && (results.length > 0 || showCustom) && (
-        <ul className="absolute z-20 mt-2 max-h-72 w-full overflow-auto rounded-xl border border-white/10 bg-base-800 p-1 shadow-xl shadow-black/40">
-          {results.map((item, i) => (
-            <li key={item.ticker}>
-              <button
-                onMouseEnter={() => setActive(i)}
-                onClick={() => choose(item)}
-                className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition ${
-                  active === i ? "bg-accent/20" : "hover:bg-white/5"
-                }`}
-              >
-                <span className="font-medium text-white">{tickerName(item.ticker)}</span>
-                <span className="ml-3 truncate text-xs text-slate-400">{item.name}</span>
-              </button>
-            </li>
-          ))}
-          {showCustom && (
-            <li>
-              <button
-                onMouseEnter={() => setActive(-1)}
-                onClick={chooseCustom}
-                className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition hover:bg-white/5"
-              >
-                <span className="font-medium text-accent-glow">
-                  Use “{tickerName(customTicker)}”
-                </span>
-                <span className="ml-3 text-xs text-slate-500">any NSE symbol</span>
-              </button>
-            </li>
-          )}
-        </ul>
-      )}
+      {open &&
+        menuPos &&
+        (results.length > 0 || showCustom) &&
+        createPortal(
+          <ul
+            ref={menuRef}
+            style={{
+              position: "fixed",
+              top: menuPos.top,
+              left: menuPos.left,
+              width: menuPos.width,
+              zIndex: 9999,
+            }}
+            className="max-h-72 overflow-auto rounded-xl border border-white/10 bg-base-800 p-1 shadow-2xl shadow-black/60"
+          >
+            {results.map((item, i) => (
+              <li key={item.ticker}>
+                <button
+                  onMouseEnter={() => setActive(i)}
+                  onClick={() => choose(item)}
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition ${
+                    active === i ? "bg-accent/20" : "hover:bg-white/5"
+                  }`}
+                >
+                  <span className="font-medium text-white">{tickerName(item.ticker)}</span>
+                  <span className="ml-3 truncate text-xs text-slate-400">{item.name}</span>
+                </button>
+              </li>
+            ))}
+            {showCustom && (
+              <li>
+                <button
+                  onMouseEnter={() => setActive(-1)}
+                  onClick={chooseCustom}
+                  className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition hover:bg-white/5"
+                >
+                  <span className="font-medium text-accent-glow">
+                    Use “{tickerName(customTicker)}”
+                  </span>
+                  <span className="ml-3 text-xs text-slate-500">any NSE symbol</span>
+                </button>
+              </li>
+            )}
+          </ul>,
+          document.body
+        )}
     </div>
   );
 }

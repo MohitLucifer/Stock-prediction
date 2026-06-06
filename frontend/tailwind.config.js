@@ -4,21 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Deep purple/indigo base (matches the dark violet backdrop).
         base: {
-          900: "#05070a",
-          800: "#0a0f14",
-          700: "#111820",
-          600: "#1a232e",
+          900: "#0e0820",
+          800: "#160d2e",
+          700: "#20143f",
+          600: "#2c1d52",
         },
-        // Emerald-green primary that fades toward blue (matches the fluid
-        // green→blue gradient theme).
+        // Warm primary: orange → pink. accent2 = purple/violet.
         accent: {
-          DEFAULT: "#10b981",
-          glow: "#34d399",
+          DEFAULT: "#f97316",
+          glow: "#fb923c",
         },
         accent2: {
-          DEFAULT: "#3b82f6",
-          glow: "#60a5fa",
+          DEFAULT: "#d946ef",
+          glow: "#e879f9",
         },
       },
       fontFamily: {

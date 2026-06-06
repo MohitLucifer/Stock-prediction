@@ -50,7 +50,7 @@ export default function MetricsRow({ signals, averageRR, bullishCount, total }) 
         label="Market Sentiment Filter"
         value={sentiment}
         sub={`${bullishCount}/${total} stocks up today`}
-        accent="bg-sky-500/20 text-sky-300"
+        accent="bg-accent2/20 text-accent2-glow"
       />
     </div>
   );

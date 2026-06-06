@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 
-// Theme colors (emerald-green → blue).
-const GREEN = [16, 185, 129];
-const BLUE = [59, 130, 246];
+// Theme colors (orange → pink/purple).
+const GREEN = [249, 115, 22]; // orange  (up candles / wave start)
+const BLUE = [217, 70, 239]; // magenta-purple (down candles / wave end)
 
 function lerp(a, b, t) {
   return a + (b - a) * t;
@@ -155,16 +155,21 @@ export default function TradingBackground({ interactive = false }) {
     };
   }, []);
 
-  // Cursor-follow glow.
+  // Cursor-follow glow + publish cursor position to CSS vars (--mx/--my) so the
+  // global body backdrop tint reacts to the mouse across the whole app.
   useEffect(() => {
-    if (!interactive) return;
     const el = glowRef.current;
-    if (!el) return;
     let raf = 0;
     const move = (e) => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        el.style.background = `radial-gradient(420px circle at ${e.clientX}px ${e.clientY}px, rgba(52,211,153,0.16), rgba(59,130,246,0.10) 40%, transparent 70%)`;
+        const root = document.documentElement;
+        root.style.setProperty("--mx", `${e.clientX}px`);
+        root.style.setProperty("--my", `${e.clientY}px`);
+        if (el) {
+          const strength = interactive ? 0.2 : 0.13;
+          el.style.background = `radial-gradient(440px circle at ${e.clientX}px ${e.clientY}px, rgba(251,146,60,${strength}), rgba(217,70,239,${strength * 0.7}) 42%, transparent 72%)`;
+        }
       });
     };
     window.addEventListener("pointermove", move);
@@ -184,8 +189,8 @@ export default function TradingBackground({ interactive = false }) {
       {/* Animated waves + candlesticks */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-      {/* Cursor-follow glow (auth page) */}
-      {interactive && <div ref={glowRef} className="absolute inset-0" />}
+      {/* Cursor-follow glow (active app-wide; stronger on the auth page) */}
+      <div ref={glowRef} className="absolute inset-0 transition-[background] duration-100" />
     </div>
   );
 }
